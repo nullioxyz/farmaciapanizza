@@ -1,0 +1,549 @@
+<!doctype html>
+<html class="no-js" lang="it">
+    <head>
+        <title>Farmacia Panizza — Venaria Reale</title>
+        <meta charset="utf-8">
+        <meta http-equiv="X-Compatible" content="IE=edge" />
+        <meta name="author" content="Farmacia Panizza">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
+        <meta name="description" content="Farmacia Panizza — La tua salute è la nostra missione. Servizi farmaceutici a Venaria Reale.">
+        <link rel="stylesheet" type="text/css" href="css/font-icons.min.css">
+        <link rel="stylesheet" type="text/css" href="css/theme-vendors.min.css">
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <link rel="stylesheet" type="text/css" href="css/responsive.css" />
+        <style>
+            /* ═══ Brand colors ═══ */
+            :root {
+                --brand-teal:  #1d6070;
+                --brand-teal2: #2a8a9f;
+                --brand-light: #f0f7f8;
+                --brand-warm:  #7a6355;
+            }
+            .text-iris-blue       { color: var(--brand-teal) !important; }
+            .bg-iris-blue         { background-color: var(--brand-teal)  !important; }
+            .bg-light-iris-blue   { background-color: var(--brand-light) !important; }
+            .bg-transparent-iris-blue { background-color: rgba(29,96,112,0.85) !important; }
+            .btn-iris-blue {
+                background-color: var(--brand-teal) !important;
+                border-color:     var(--brand-teal) !important;
+                color: #fff !important;
+            }
+            .btn-iris-blue:hover,
+            .btn-iris-blue:focus {
+                background-color: var(--brand-teal2) !important;
+                border-color:     var(--brand-teal2) !important;
+                color: #fff !important;
+            }
+            .feature-box-icon .text-iris-blue { color: var(--brand-teal) !important; }
+            .feather.text-iris-blue { color: var(--brand-teal) !important; }
+            .scroll-top-arrow { background: var(--brand-teal) !important; }
+
+            /* Navbar */
+            .navbar { padding-top: 10px !important; padding-bottom: 10px !important; }
+            header .navbar .navbar-brand img { max-height: 70px !important; }
+            .nav-link { cursor: pointer; }
+
+            /* Hero */
+            .hero-wrap {
+                position: relative;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                background-image: url('hero.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+            .hero-wrap::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to right, rgba(10,30,36,0.82) 0%, rgba(10,30,36,0.45) 60%, rgba(10,30,36,0.15) 100%);
+            }
+            .hero-content {
+                position: relative;
+                padding: 120px 80px 120px calc(8.333% + 20px);
+                max-width: 720px;
+            }
+            .hero-tagline {
+                font-family: Georgia, 'Times New Roman', serif;
+                font-style: italic;
+                font-size: 1.5rem;
+                color: rgba(255,255,255,0.80);
+                margin-bottom: 1rem;
+                letter-spacing: 0.5px;
+            }
+            @media (max-width: 768px) {
+                .hero-wrap { min-height: 70vh; }
+                .hero-content { padding: 60px 24px; }
+                .hero-tagline { font-size: 1.15rem; }
+            }
+
+            /* Strip icons */
+            .strip-icon { color: var(--brand-teal); font-size: 1.5rem; margin-bottom: 10px; display: block; }
+
+            /* Section eyebrow */
+            .section-eyebrow {
+                font-size: 0.78rem;
+                font-weight: 600;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--brand-teal);
+                display: block;
+                margin-bottom: 14px;
+            }
+
+            /* About image */
+            .about-img { border-radius: 10px; width: 100%; object-fit: cover; max-height: 500px; }
+
+            /* Product cards */
+            .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+            @media (max-width: 800px) { .prod-grid { grid-template-columns: repeat(2, 1fr); } }
+            @media (max-width: 500px) { .prod-grid { grid-template-columns: 1fr; } }
+            .prod-card {
+                position: relative;
+                border-radius: 10px;
+                overflow: hidden;
+                aspect-ratio: 16/9;
+            }
+            .prod-card img {
+                width: 100%; height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+            .prod-card:hover img { transform: scale(1.05); }
+            .prod-card-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top, rgba(10,30,36,0.78) 0%, rgba(10,30,36,0.10) 60%);
+                display: flex;
+                align-items: flex-end;
+                padding: 28px;
+            }
+            .prod-card-label {
+                color: #fff;
+                font-size: 1.3rem;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+                text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+            }
+
+            /* Staff section */
+            .staff-img { border-radius: 10px; width: 100%; object-fit: cover; max-height: 460px; }
+
+            /* CTA section */
+            .cta-section {
+                background-color: var(--brand-teal);
+                position: relative;
+                overflow: hidden;
+            }
+            .cta-section::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: url('hero.jpg') center/cover no-repeat;
+                opacity: 0.12;
+            }
+            .cta-section .container { position: relative; }
+
+            /* Orari table */
+            .orari-table td { padding: 6px 16px 6px 0; vertical-align: top; }
+            .orari-table td:first-child { font-weight: 600; color: var(--brand-teal); white-space: nowrap; }
+
+            /* Service cards with image background */
+            .srv-card {
+                position: relative;
+                border-radius: 10px;
+                overflow: hidden;
+                aspect-ratio: 4/3;
+                cursor: default;
+            }
+            .srv-card img {
+                width: 100%; height: 100%;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+            .srv-card:hover img { transform: scale(1.05); }
+            .srv-card-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top, rgba(10,30,36,0.88) 0%, rgba(10,30,36,0.30) 60%, rgba(10,30,36,0.05) 100%);
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-end;
+                padding: 24px;
+            }
+            .srv-card-title {
+                color: #fff;
+                font-size: clamp(1.2rem, 3vw, 1.35rem);
+                font-weight: 600;
+                margin-bottom: 8px;
+                text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+            }
+            .srv-card-text {
+                color: rgba(255,255,255,0.85);
+                font-size: clamp(0.95rem, 2.5vw, 1rem);
+                line-height: 1.5;
+                margin: 0;
+            }
+
+            /* Divider accent */
+            .title-underline {
+                width: 50px; height: 3px;
+                background: var(--brand-teal);
+                border-radius: 2px;
+                margin: 16px auto 0;
+            }
+            .title-underline.text-start-line { margin-left: 0; }
+        </style>
+    </head>
+    <body data-mobile-nav-style="classic">
+
+        <!-- ─── HEADER ─── -->
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top border-bottom border-color-extra-light-gray">
+                <div class="container">
+                    <a class="navbar-brand" href="#">
+                        <img src="logo.png" alt="Farmacia Panizza" style="height:55px; object-fit:contain;">
+                    </a>
+                    <button class="navbar-toggler float-end" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-line"></span>
+                        <span class="navbar-toggler-line"></span>
+                        <span class="navbar-toggler-line"></span>
+                        <span class="navbar-toggler-line"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav ms-auto alt-font">
+                            <li class="nav-item"><a href="#la-farmacia" class="nav-link">La Farmacia</a></li>
+                            <li class="nav-item"><a href="#servizi" class="nav-link">Servizi</a></li>
+                            <li class="nav-item"><a href="#staff" class="nav-link">Staff</a></li>
+                            <li class="nav-item"><a href="#contatti" class="nav-link">Contatti</a></li>
+                        </ul>
+                        <div class="header-social-icon ms-4 d-none d-lg-flex align-items-center">
+                            <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+        </header>
+        <!-- ─── END HEADER ─── -->
+
+        <!-- ─── HERO ─── -->
+        <section class="hero-wrap">
+            <div class="hero-content">
+                <p class="hero-tagline">"la salute è vita"</p>
+                <h1 class="alt-font font-weight-700 text-white letter-spacing-minus-2px margin-20px-bottom" style="font-size:clamp(2.4rem,5vw,3.8rem); line-height:1.1;">
+                    La tua salute,<br>la nostra missione
+                </h1>
+                <p class="text-white margin-35px-bottom" style="font-size:1.15rem; opacity:0.85; max-width:480px;">
+                    La farmacia al tuo servizio con dedizione e professionalità — da Venaria Reale, per la tua famiglia.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#servizi" class="btn btn-fancy btn-large btn-round-edge btn-iris-blue">I nostri servizi</a>
+                    <a href="#contatti" class="btn btn-fancy btn-large btn-round-edge btn-outline-light text-white">Dove siamo</a>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END HERO ─── -->
+
+        <!-- ─── QUICK STRIP ─── -->
+        <section class="half-section bg-iris-blue">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.1s">
+                        <div class="feature-box feature-box-left-icon last-paragraph-no-margin">
+                            <div class="feature-box-icon line-height-0px me-3">
+                                <i class="feather icon-feather-clock icon-medium" style="color:#fff;"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <div class="alt-font font-weight-500 text-white text-extra-medium margin-5px-bottom">Orari comodi</div>
+                                <p style="color:rgba(255,255,255,0.75);">Aperta dal lunedì al venerdì mattina e pomeriggio</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.2s">
+                        <div class="feature-box feature-box-left-icon last-paragraph-no-margin">
+                            <div class="feature-box-icon line-height-0px me-3">
+                                <i class="feather icon-feather-user-check icon-medium" style="color:#fff;"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <div class="alt-font font-weight-500 text-white text-extra-medium margin-5px-bottom">Team qualificato</div>
+                                <p style="color:rgba(255,255,255,0.75);">Farmacisti esperti pronti a consigliarti con cura</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.3s">
+                        <div class="feature-box feature-box-left-icon last-paragraph-no-margin">
+                            <div class="feature-box-icon line-height-0px me-3">
+                                <i class="feather icon-feather-activity icon-medium" style="color:#fff;"></i>
+                            </div>
+                            <div class="feature-box-content">
+                                <div class="alt-font font-weight-500 text-white text-extra-medium margin-5px-bottom">Servizi avanzati</div>
+                                <p style="color:rgba(255,255,255,0.75);">Esami, telemedicina, vaccini e molto altro</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END QUICK STRIP ─── -->
+
+        <!-- ─── LA FARMACIA / CHI SIAMO ─── -->
+        <section id="la-farmacia" class="big-section">
+            <div class="container">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-xl-6 col-lg-5 col-md-10 md-margin-5-rem-bottom wow animate__fadeIn">
+                        <img src="chisiamo1.jpg" alt="Interno Farmacia Panizza" class="about-img">
+                    </div>
+                    <div class="col-xl-5 col-lg-6 offset-lg-1 text-center text-lg-start wow animate__fadeIn" data-wow-delay="0.2s">
+                        <span class="section-eyebrow">La Farmacia</span>
+                        <h3 class="alt-font font-weight-400 text-extra-dark-gray letter-spacing-minus-1px margin-35px-bottom">
+                            Benvenuti alla<br><span class="font-weight-600">Farmacia Panizza</span>
+                        </h3>
+                        <p class="margin-20px-bottom">La tua salute è la nostra priorità. Ci impegniamo a fornire un servizio dedicato e competente per soddisfare tutte le tue esigenze di benessere. Crediamo che la salute sia un bene prezioso e ci impegniamo per offrire un servizio qualificato e attento.</p>
+                        <p class="margin-30px-bottom">Il nostro team ti accoglie con professionalità e calore umano, perché ogni persona merita attenzione personalizzata.</p>
+                        <a href="#servizi" class="btn btn-fancy btn-large btn-round-edge btn-iris-blue">I nostri servizi</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END LA FARMACIA ─── -->
+
+        <!-- ─── PRODOTTI ─── -->
+        <section class="big-section bg-light-iris-blue">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-6 col-lg-7 col-md-8 text-center margin-6-rem-bottom sm-margin-3-half-rem-bottom">
+                        <span class="section-eyebrow">I nostri reparti</span>
+                        <h4 class="alt-font font-weight-600 text-extra-dark-gray letter-spacing-minus-1px">
+                            Prodotti selezionati<br>per la tua salute
+                        </h4>
+                        <div class="title-underline"></div>
+                    </div>
+                </div>
+                <div class="prod-grid wow animate__fadeIn">
+                    <div class="prod-card">
+                        <img src="produto-dermocosmesi.jpg" alt="Dermocosmesi">
+                        <div class="prod-card-overlay"><span class="prod-card-label">Dermocosmesi</span></div>
+                    </div>
+                    <div class="prod-card">
+                        <img src="produto-naturali.jpg" alt="Prodotti Naturali">
+                        <div class="prod-card-overlay"><span class="prod-card-label">Prodotti Naturali</span></div>
+                    </div>
+                    <div class="prod-card">
+                        <img src="service-Infanzia.jpg" alt="Prima Infanzia">
+                        <div class="prod-card-overlay"><span class="prod-card-label">Prima Infanzia</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END PRODOTTI ─── -->
+
+        <!-- ─── SERVIZI ─── -->
+        <section id="servizi" class="big-section bg-white">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-xl-6 col-lg-7 col-md-8 text-center margin-6-rem-bottom sm-margin-3-half-rem-bottom">
+                        <span class="section-eyebrow">I nostri servizi</span>
+                        <h4 class="alt-font font-weight-600 text-extra-dark-gray letter-spacing-minus-1px">Professionalità al tuo servizio</h4>
+                        <div class="title-underline"></div>
+                    </div>
+                </div>
+                <div class="row row-cols-1 row-cols-lg-3 row-cols-sm-2 g-4">
+
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.1s">
+                        <div class="srv-card">
+                            <img src="service-Infanzia.jpg" alt="Infanzia">
+                            <div class="srv-card-overlay">
+                                <div class="srv-card-title">Infanzia</div>
+                                <p class="srv-card-text">Prodotti e consulenze dedicate ai più piccoli, dalla nascita all'adolescenza.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.2s">
+                        <div class="srv-card">
+                            <img src="service-esami-diagnostici.jpg" alt="Esami Diagnostici">
+                            <div class="srv-card-overlay">
+                                <div class="srv-card-title">Esami Diagnostici</div>
+                                <p class="srv-card-text">Strumenti di diagnosi rapida per monitorare la tua salute direttamente in farmacia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.3s">
+                        <div class="srv-card">
+                            <img src="service-esami-ematologici.jpg" alt="Esami Ematologici">
+                            <div class="srv-card-overlay">
+                                <div class="srv-card-title">Esami Ematologici</div>
+                                <p class="srv-card-text">Analisi del sangue: glicemia, colesterolo, trigliceridi — risultati immediati.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.4s">
+                        <div class="srv-card">
+                            <img src="service-telemedicina.png" alt="Telemedicina">
+                            <div class="srv-card-overlay">
+                                <div class="srv-card-title">Telemedicina</div>
+                                <p class="srv-card-text">Visita medica a distanza: consulti con specialisti senza uscire da Venaria Reale.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col wow animate__fadeIn" data-wow-delay="0.5s">
+                        <div class="srv-card">
+                            <img src="service-vaccini-e-temponi.jpg" alt="Vaccini e Tamponi">
+                            <div class="srv-card-overlay">
+                                <div class="srv-card-title">Vaccini e Tamponi</div>
+                                <p class="srv-card-text">Vaccinazioni antinfluenzali e tamponi rapidi su prenotazione, senza lista d'attesa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <!-- ─── END SERVIZI ─── -->
+
+        <!-- ─── STAFF ─── -->
+        <section id="staff" class="big-section bg-light-iris-blue">
+            <div class="container">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-xl-5 col-lg-6 text-center text-lg-start wow animate__fadeIn" data-wow-delay="0.1s">
+                        <span class="section-eyebrow">Il nostro team</span>
+                        <h3 class="alt-font font-weight-400 text-extra-dark-gray letter-spacing-minus-1px margin-35px-bottom">
+                            Persone prima<br><span class="font-weight-600">di tutto</span>
+                        </h3>
+                        <p class="margin-20px-bottom">Il team della Farmacia Panizza è composto da professionisti appassionati, sempre aggiornati e pronti ad ascoltarti. Perché dietro ogni medicinale c'è una persona, e ogni persona merita il meglio.</p>
+                        <p class="margin-30px-bottom">Ci troviamo in Via Michele Barrino 35 a Venaria Reale — vieni a conoscerci.</p>
+                        <a href="#contatti" class="btn btn-fancy btn-large btn-round-edge btn-iris-blue">Vieni a trovarci</a>
+                    </div>
+                    <div class="col-xl-6 col-lg-6 offset-lg-0 mt-5 mt-lg-0 wow animate__fadeIn" data-wow-delay="0.3s">
+                        <img src="staff.jpg" alt="Staff Farmacia Panizza" class="staff-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END STAFF ─── -->
+
+        <!-- ─── CTA ─── -->
+        <section class="cta-section padding-6-rem-tb">
+            <div class="container text-center">
+                <div class="row justify-content-center">
+                    <div class="col-lg-7 col-md-9">
+                        <span class="section-eyebrow" style="color:rgba(255,255,255,0.65);">La tua salute, sempre</span>
+                        <h3 class="alt-font font-weight-600 text-white letter-spacing-minus-1px margin-25px-bottom">
+                            Farmacia al tuo servizio<br>con dedizione e professionalità
+                        </h3>
+                        <p class="text-white margin-35px-bottom" style="opacity:0.80;">Visita il nostro sito per scoprire tutti i servizi e le offerte disponibili. Siamo qui per te.</p>
+                        <a href="#contatti" class="btn btn-fancy btn-large btn-round-edge btn-outline-light text-white">Contattaci</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END CTA ─── -->
+
+        <!-- ─── CONTATTI ─── -->
+        <section id="contatti" class="big-section bg-white">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8 text-center margin-6-rem-bottom sm-margin-3-half-rem-bottom">
+                        <span class="section-eyebrow">Dove siamo</span>
+                        <h4 class="alt-font font-weight-600 text-extra-dark-gray letter-spacing-minus-1px">Contatti</h4>
+                        <div class="title-underline"></div>
+                    </div>
+                </div>
+                <div class="row justify-content-center g-5">
+                    <!-- Mappa -->
+                    <div class="col-lg-6 wow animate__fadeIn">
+                        <div style="border-radius:10px; overflow:hidden; height:340px;">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2817.123456789!2d7.635!3d45.120!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zVmlhIE1pY2hlbGUgQmFycmlubyAzNSwgVmVuYXJpYSBSZWFsZQ!5e0!3m2!1sit!2sit!4v1700000000000"
+                                width="100%" height="340" style="border:0;" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                    <!-- Info -->
+                    <div class="col-lg-5 offset-lg-1 wow animate__fadeIn" data-wow-delay="0.2s">
+                        <div class="margin-30px-bottom">
+                            <h6 class="alt-font font-weight-600 text-extra-dark-gray margin-10px-bottom">
+                                <i class="feather icon-feather-map-pin text-iris-blue me-2"></i>Indirizzo
+                            </h6>
+                            <p class="margin-5px-bottom">Via Michele Berino, 35</p>
+                            <p class="margin-5px-bottom">10078 Venaria Reale (TO)</p>
+                            <p class="margin-5px-bottom">TEL. 011 2261 228</p>
+                            <p class="margin-5px-bottom">CELL. 375 817 1171</p>
+                            <p class="margin-5px-bottom">farmaciapanizza@gmail.com</p>
+                        </div>
+                        <div class="margin-30px-bottom">
+                            <h6 class="alt-font font-weight-600 text-extra-dark-gray margin-10px-bottom">
+                                <i class="feather icon-feather-clock text-iris-blue me-2"></i>Orari Farmacia
+                            </h6>
+                            <table class="orari-table">
+                                <tr><td>Lunedì</td><td>8.45 – 12.45 &nbsp;|&nbsp; 15.30 – 19.30</td></tr>
+                                <tr><td>Martedì</td><td>8.45 – 12.45 &nbsp;|&nbsp; 15.30 – 19.30</td></tr>
+                                <tr><td>Mercoledì</td><td>8.45 – 12.45 &nbsp;|&nbsp; 15.30 – 19.30</td></tr>
+                                <tr><td>Giovedì</td><td>8.45 – 12.45 &nbsp;|&nbsp; 15.30 – 19.30</td></tr>
+                                <tr><td>Venerdì</td><td>8.45 – 12.45 &nbsp;|&nbsp; 15.30 – 19.30</td></tr>
+                                <tr><td>Sabato e Domenica</td><td style="color:#888;">Chiuso</td></tr>
+                            </table>
+                        </div>
+                        <div>
+                            <h6 class="alt-font font-weight-600 text-extra-dark-gray margin-10px-bottom">
+                                <i class="feather icon-feather-share-2 text-iris-blue me-2"></i>Seguici
+                            </h6>
+                            <div class="d-flex gap-3">
+                                <a href="#" target="_blank" class="btn btn-iris-blue btn-fancy btn-round-edge" style="padding:8px 18px;">
+                                    <i class="fa-brands fa-facebook-f"></i>
+                                </a>
+                                <a href="#" target="_blank" class="btn btn-iris-blue btn-fancy btn-round-edge" style="padding:8px 18px;">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ─── END CONTATTI ─── -->
+
+        <!-- ─── FOOTER ─── -->
+        <footer class="bg-iris-blue padding-4-rem-tb">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 text-center text-md-start margin-20px-bottom-xs">
+                        <img src="logo.png" alt="Farmacia Panizza" style="height:44px;">
+                    </div>
+                    <div class="col-md-6 text-center text-md-end">
+                        <p class="text-white margin-5px-bottom" style="opacity:0.75; font-size:0.85rem;">Via Michele Berino, 35 — 10078 Venaria Reale (TO) - p.iva 12961660011</p>
+                        <p class="text-white" style="opacity:0.55; font-size:0.80rem;">&copy; 2024 Farmacia Panizza — Tutti i diritti riservati</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- ─── END FOOTER ─── -->
+
+        <!-- scroll to top -->
+        <a class="scroll-top-arrow" href="javascript:void(0);"><i class="feather icon-feather-arrow-up"></i></a>
+
+        <!-- JS -->
+        <script type="text/javascript" src="js/jquery.js"></script>
+        <script type="text/javascript" src="js/vendors.min.js"></script>
+        <script type="text/javascript" src="js/main.js"></script>
+
+        <!-- Smooth scroll for anchor links -->
+        <script>
+            document.querySelectorAll('a[href^="#"]').forEach(a => {
+                a.addEventListener('click', e => {
+                    const target = document.querySelector(a.getAttribute('href'));
+                    if (target) {
+                        e.preventDefault();
+                        window.scrollTo({ top: target.offsetTop - 80, behavior: 'smooth' });
+                    }
+                });
+            });
+        </script>
+
+    </body>
+</html>
